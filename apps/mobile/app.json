@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "PulsoFit",
+    "slug": "pulsofit",
+    "version": "1.0.0",
+    "scheme": "pulsofit",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "color": "#7C3AED"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Permitir localizar unidades Selfit e academias próximas somente quando você solicitar."
+        }
+      ]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "br.com.pulsofit.app"
+    },
+    "android": {
+      "package": "br.com.pulsofit.app",
+      "permissions": [
+        "VIBRATE",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "pulsofit-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.1.2",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@expo/metro-runtime": "~58.0.19"
+    },
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "workerd"
+    ]
+  },
+  "scripts": {
+    "dev:api": "pnpm --filter @pulsofit/api dev",
+    "dev:web": "pnpm --filter @pulsofit/web dev",
+    "dev:mobile": "pnpm --filter @pulsofit/mobile start",
+    "build": "pnpm --filter @pulsofit/shared build && pnpm --filter @pulsofit/ui build && pnpm --filter @pulsofit/api build && pnpm --filter @pulsofit/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @pulsofit/shared test && pnpm --filter @pulsofit/api test && pnpm --filter @pulsofit/web test",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @pulsofit/api db:migrate",
+    "db:seed": "pnpm --filter @pulsofit/api db:seed"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extends": "@pulsofit/config/tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-native",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "types": ["react", "react-native"]
+  },
+  "include": ["app/**/*", "src/**/*"]
+}

@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: pulsofit-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pulsofit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pulsofit_dev_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-pulsofit}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pulsofit_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pulsofit} -d ${POSTGRES_DB:-pulsofit}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pulsofit_pgdata:
